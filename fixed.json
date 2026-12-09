@@ -1,0 +1,26 @@
+{
+  "library": "SLCB Library",
+  "location": "St. Louis College of Bulanao",
+  "books": [
+    {
+      "isbn": "978-971-0000-01",
+      "title": "Noli Me Tangere",
+      "copies": 3,
+      "available": true,
+      "genres": [
+        "Classic",
+        "Historical"
+      ]
+    },
+    {
+      "isbn": "978-971-0000-02",
+      "title": "El Filibusterismo",
+      "copies": 2,
+      "available": false,
+      "genres": [
+        "Classic",
+        "Historical"
+      ]
+    }
+  ]
+}

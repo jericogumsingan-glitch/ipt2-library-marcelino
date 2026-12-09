@@ -1,0 +1,8 @@
+<?php
+$data=json_decode(file_get_contents(__DIR__.'/books.json'),true);
+function e($v){return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');}
+if(json_last_error()!==JSON_ERROR_NONE){http_response_code(400);echo "Invalid JSON: ".e(json_last_error_msg());exit;}
+$books=$data['books']??[];$copies=0;$available=0;
+foreach($books as $b){$copies+=(int)$b['copies'];if($b['available'])$available++;}
+?><!doctype html><html><head><meta charset="utf-8"><title>SLCB Library Catalog</title>
+<style>body{font-family:Arial;background:#f4f7fb;padding:25px;color:#243247}main{max-width:1100px;margin:auto;background:white;padding:25px;border-radius:10px}h1{color:#17365d}table{width:100%;border-collapse:collapse}th,td{padding:11px;border:1px solid #ddd;text-align:left}th{background:#17365d;color:white}tr:nth-child(even){background:#f5f8fc}.sub{display:block;color:#667085;font-size:12px}</style></head><body><main><h1>SLCB Library Catalog</h1><p>Total books: <?=count($books)?> | Total copies: <?=$copies?> | Available books: <?=$available?></p><table><tr><th>Title</th><th>Author</th><th>Year</th><th>Genres</th><th>Shelf</th><th>Status</th></tr><?php foreach($books as $b):?><tr><td><?=e($b['title'])?><?php if($b['subtitle']):?><span class="sub"><?=e($b['subtitle'])?></span><?php endif;?></td><td><?=e($b['author'])?></td><td><?=e($b['year'])?></td><td><?=e(implode(', ',$b['genres']))?></td><td>Floor <?=e($b['shelf']['floor'])?> <?=e($b['shelf']['section'])?></td><td><?= $b['available']?'Available':'Borrowed' ?></td></tr><?php endforeach;?></table></main></body></html>
